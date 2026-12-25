@@ -58,6 +58,18 @@ describe('CLI', () => {
     expect(fs.readFileSync(readmePath, 'utf-8')).toContain('# cli-test-app');
   });
 
+  it('creates missing parent directories for --output', () => {
+    const dir = makeTempDir();
+    fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name: 'nested-output-app' }));
+
+    execFileSync('node', [cliPath, 'generate', '--dir', dir, '--output', 'docs/guides/README.md'], {
+      encoding: 'utf-8',
+    });
+
+    const outputPath = path.join(dir, 'docs', 'guides', 'README.md');
+    expect(fs.readFileSync(outputPath, 'utf-8')).toContain('# nested-output-app');
+  });
+
   it('previews README without writing a file', () => {
     const dir = makeTempDir();
     fs.writeFileSync(path.join(dir, 'go.mod'), 'module example.com/hello\n');
