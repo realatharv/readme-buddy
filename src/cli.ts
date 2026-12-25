@@ -64,6 +64,7 @@ export function runGenerate(opts: {
   }
 
   const markdown = generateReadme(info, template);
+  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.writeFileSync(outputPath, markdown, 'utf-8');
   console.log(pc.green(`✓ Generated ${opts.output} (${template} template) at ${outputPath}`));
 }
