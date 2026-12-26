@@ -22,6 +22,20 @@ afterEach(() => {
 });
 
 describe('detectProject', () => {
+  it('detects Remix and Nuxt', () => {
+    const dir = makeTempDir('node-remix-nuxt');
+    fs.writeFileSync(
+      path.join(dir, 'package.json'),
+      JSON.stringify({
+        name: 'web',
+        dependencies: { '@remix-run/react': '^2.0.0', nuxt: '^3.0.0' },
+      })
+    );
+    const info = detectProject(dir);
+    expect(info.frameworks).toContain('Remix');
+    expect(info.frameworks).toContain('Nuxt');
+  });
+
   it('detects Node.js, TypeScript, pnpm, frameworks, and scripts', () => {
     const dir = makeTempDir('node-ts');
     fs.writeFileSync(

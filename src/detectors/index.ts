@@ -42,6 +42,9 @@ const NODE_FRAMEWORK_MAP: Record<string, string> = {
   jest: 'Jest',
   tailwindcss: 'Tailwind CSS',
   prisma: 'Prisma',
+  '@remix-run/node': 'Remix',
+  '@remix-run/react': 'Remix',
+  nuxt: 'Nuxt',
 };
 
 const PYTHON_FRAMEWORK_MAP: Record<string, string> = {
