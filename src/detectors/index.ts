@@ -42,6 +42,8 @@ const NODE_FRAMEWORK_MAP: Record<string, string> = {
   jest: 'Jest',
   tailwindcss: 'Tailwind CSS',
   prisma: 'Prisma',
+  'solid-js': 'SolidJS',
+  '@builder.io/qwik': 'Qwik',
 };
 
 const PYTHON_FRAMEWORK_MAP: Record<string, string> = {

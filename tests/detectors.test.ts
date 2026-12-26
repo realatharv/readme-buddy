@@ -22,6 +22,20 @@ afterEach(() => {
 });
 
 describe('detectProject', () => {
+  it('detects SolidJS and Qwik', () => {
+    const dir = makeTempDir('node-solid-qwik');
+    fs.writeFileSync(
+      path.join(dir, 'package.json'),
+      JSON.stringify({
+        name: 'web',
+        dependencies: { 'solid-js': '^1.8.0', '@builder.io/qwik': '^1.0.0' },
+      })
+    );
+    const info = detectProject(dir);
+    expect(info.frameworks).toContain('SolidJS');
+    expect(info.frameworks).toContain('Qwik');
+  });
+
   it('detects Node.js, TypeScript, pnpm, frameworks, and scripts', () => {
     const dir = makeTempDir('node-ts');
     fs.writeFileSync(
