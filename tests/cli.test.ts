@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -23,6 +23,17 @@ afterEach(() => {
 });
 
 describe('CLI', () => {
+  it.each(['generate', 'preview'])('%s rejects an unknown template', (command) => {
+    const dir = makeTempDir();
+    const result = spawnSync('node', [cliPath, command, '--dir', dir, '--template', 'unknown'], {
+      encoding: 'utf-8',
+    });
+
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('Invalid template "unknown". Choose one of:');
+    expect(fs.existsSync(path.join(dir, 'README.md'))).toBe(false);
+  });
+
   it('displays help text', () => {
     const out = execFileSync('node', [cliPath, '--help'], { encoding: 'utf-8' });
     expect(out).toContain('readme-buddy');
